@@ -1,0 +1,35 @@
+# Конфигурация проекта
+project:
+  name: "ChatBot Transformer Lab"
+  version: "1.0.0"
+
+paths:
+  data_dir: "./data/cornell_movie_dialogs"
+  processed_dir: "./data/processed"
+  models_dir: "./models"
+  
+  # Файлы Cornell dataset
+  movie_lines: "movie_lines.txt"
+  movie_conversations: "movie_conversations.txt"
+
+model:
+  pretrained_name: "microsoft/DialoGPT-small"
+  # Альтернативные модели:
+  # - "microsoft/DialoGPT-medium"
+  # - "microsoft/DialoGPT-large"
+  # - "gpt2"
+  # - "distilgpt2"
+  
+training:
+  max_length: 512
+  batch_size: 4
+  epochs: 3
+  learning_rate: 5e-5
+  warmup_steps: 100
+  
+generation:
+  max_length: 100
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 50
+  repetition_penalty: 1.0
